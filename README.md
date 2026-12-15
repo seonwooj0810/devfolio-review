@@ -1,12 +1,8 @@
 # devfolio-review
 
-[![License](https://img.shields.io/github/license/seonwooj0810/devfolio-review)](LICENSE) [![Version](https://img.shields.io/github/v/tag/seonwooj0810/devfolio-review?label=version)](https://github.com/seonwooj0810/devfolio-review/tags) ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)
-
 백엔드/소프트웨어 엔지니어의 포트폴리오를 채용 담당자 관점에서 점검하는 Claude Code 스킬입니다. 심각도 코드가 붙은 문제 목록과 우선순위별 수정안을 보고서로 내며, **점검만 하고 포트폴리오 파일은 절대 수정하지 않습니다.**
 
 > **English:** devfolio-review is a Claude Code skill that reviews a backend/software engineer's portfolio the way a hiring manager would. It reports severity-coded issues (🔴 critical / 🟡 major / 🟢 minor), a gap table against a job description, a level assessment and a prioritized fix plan. Review only — it never edits your files. Output language is Korean.
->
-> `claude plugin marketplace add seonwooj0810/devfolio-review` → `claude plugin install devfolio-review@devfolio-review`
 
 ## 예시 출력
 
@@ -20,14 +16,9 @@
 
 ---
 
-## 설치
+## 추가하기
 
-```
-/plugin marketplace add seonwooj0810/devfolio-review
-/plugin install devfolio-review --marketplace seonwooj0810/devfolio-review
-```
-
-로컬 개발 중에는 `claude --plugin-dir ./devfolio-review`로 바로 불러올 수 있습니다.
+Claude의 플러그인 디렉터리에서 이름으로 찾아 추가합니다.
 
 ## 트리거
 
@@ -55,32 +46,15 @@
 
 요약 → 문제 목록 → 섹션별 분석 → 레벨 평가 → 우선순위 실행 계획 → 잘된 점(건드리지 말 것) → 채용 담당자 판정
 
-## 구조
-
-```
-devfolio-review/
-├── .claude-plugin/
-│   ├── marketplace.json
-│   └── plugin.json
-├── skills/devfolio-review/SKILL.md   # 스킬 본문
-└── README.md
-```
-
 ## 데이터 처리
 
-사용자가 넘긴 포트폴리오(PDF, 로컬 HTML, URL)를 점검 목적으로만 읽습니다. URL이 주어지면 Claude의 기본 가져오기 도구로 그 주소와
+사용자가 넘긴 포트폴리오(PDF, 로컬 HTML, URL)를 점검 목적으로만 읽습니다. URL이 주어지면 Claude의 기본 웹 읽기 도구로 그 주소와
 포트폴리오 안의 링크만 확인합니다. 데이터를 저장하거나 작성자·제3자에게 전송하지 않고, 보고서는 대화 응답으로만 출력합니다.
 자세한 내용은 [PRIVACY.md](PRIVACY.md)를 참고하세요.
 
-## 유지보수 메모
-
-- 스킬 본문은 `skills/devfolio-review/SKILL.md`이고, `plugin.json`이 `./skills/`를 가리킵니다.
-- 심각도 표시(🔴🟡🟢)를 일관되게 씁니다. 평가 차원을 추가하면 Step 2 표에 먼저 넣습니다.
-- 프런트매터 `description`이 자동 트리거를 정하므로 엔지니어 포트폴리오에 한정해 구체적으로 유지합니다.
-
 ## 기여와 문의
 
-버그나 개선 제안은 [이슈](https://github.com/seonwooj0810/devfolio-review/issues)로 남겨 주세요.
+버그나 개선 제안은 GitHub 저장소의 이슈로 남겨 주세요.
 
 ## 라이선스
 
